@@ -1,0 +1,89 @@
+name: Bug 报告
+description: 报告一个 Bug
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢你提交 Bug 报告！请尽量提供完整信息以便我们快速定位问题。
+
+  - type: input
+    id: python-version
+    attributes:
+      label: Python 版本
+      placeholder: "3.6 / 3.10 / 3.12"
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: 操作系统
+      placeholder: "macOS 14.5 / Ubuntu 22.04"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: tool
+    attributes:
+      label: AI 编程工具
+      multiple: true
+      options:
+        - Claude Code
+        - Kiro
+        - OpenCode
+        - VS Code Copilot
+        - 其他
+    validations:
+      required: true
+
+  - type: dropdown
+    id: script
+    attributes:
+      label: 出问题的脚本
+      options:
+        - collect_and_upload.py（采集）
+        - generate_report.py（报告生成）
+        - hook_register.py（Hook 注册）
+        - systemd_register.py（Timer 注册）
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug 描述
+      description: 清晰描述遇到的问题
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      render: bash
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望行为
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际行为
+      description: 包含错误输出或堆栈信息
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: 补充信息
